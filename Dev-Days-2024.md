@@ -1,10 +1,10 @@
-Hello, and welcome to [ASWF Dev Days](https://wiki.aswf.io/display/DEVDAYS/ASWF+DEV+DAYS+2024)!
+Hello, and welcome to [ASWF Dev Days](https://devdays.aswf.io)!
 
 ## What is this?
 
-The ASWF is organizing an event called "Dev Days," which is kind of a hackathon with the goal of getting a bunch of people who haven't contributed to these projects (or maybe any open source project) to pick a "1-day" task and make their first contribution. It's scheduled for September 26-27, 2024 (you pick whichever day or time split is convenient to you). During that time, the senior developers of the project will be monitoring the mail list, Slack, and GitHub, standing by to answer questions and help you through the process. 
+The ASWF is organizing an event called "[Dev Days](https://devdays.aswf.io)," which is kind of a hackathon with the goal of getting a bunch of people who haven't contributed to these projects (or maybe any open source project) to pick a "1-day" task and make their first contribution. It's scheduled for September 26-27, 2024 (you pick whichever day or time split is convenient to you). During that time, the senior developers of the project will be monitoring the mail list, Slack, and GitHub, standing by to answer questions and help you through the process. 
 
-Check out [the ASWF Dev Days site](https://wiki.aswf.io/display/DEVDAYS/ASWF+DEV+DAYS+2024) and the participating projects, and if you are interested in participating, please register! If you have questions, please reach out, or join the #devdays slack channel on the [ASWF Slack](http://slack.aswf.io/) instance.
+Check out [the ASWF Dev Days site](devdays.aswf.io) and [blog post](https://www.aswf.io/blog/devdays2024/) and the participating projects, and if you are interested in participating, please register! If you have questions, please reach out, or join the `#devdays` slack channel on the [ASWF Slack](http://slack.aswf.io/) instance.
 
 If you're reading this, you're probably interested in contributing to Open Shading Language. So also say hi on our Slack or mail list, introduce yourself, and let us know what you'd like to work on (or ask for advice on what to work on).
 
@@ -20,11 +20,12 @@ This is for you to get something out of, but it's also for us as a company. Thes
 
 ## Preparation, if you are interested
 
-- Check out https://wiki.aswf.io/display/DEVDAYS/ASWF+DEV+DAYS+2024, they will (when we get a little closer) have a form to sign up.
+- Check out [the ASWF Dev Days site](devdays.aswf.io) and [blog post](https://www.aswf.io/blog/devdays2024/), they will have a link to a form to sign up.
 - Choose a project (probably OSL if you're reading this here) that you'd like to learn more about by working on for a day.
 - If you're doing this at work, arrange with your supervisor to get the time on those days to work on it, duh, and also your company may need to do some advance work to ensure you have permissions to work on the project, get CLAs signed, etc. Just check with whoever seems to be experienced with open source at your company to have them tell you what, if anything, you need to do. If you are a student or independent, or know for sure that things you work on in open source are your own, then you can skip this step.
-- Between now and Sep 25, figure out how to check out and build the project so you aren't fumbling with that for the first time on the work day.
+- Between now and Sep 26 (I advise as early as possible), figure out how to check out and build the project so you aren't fumbling with that for the first time on the work day. Many people have unwisely waited until the last day and then never completed their task because they spent the day doing basics like installing dependencies or figuring out for the first time how to compile C++ code.
 - Choose a *task*. See below.
+- Note that on the [ASWF Dev Days blog post](https://www.aswf.io/blog/devdays2024/) there is information about three "office hours" sessions (open Zoom calls) that you can join if you have questions about the process or need help.
 
 
 ## Choosing a task
