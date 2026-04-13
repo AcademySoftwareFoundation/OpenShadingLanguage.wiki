@@ -31,39 +31,10 @@ This is for you to get something out of, but it's also for us as a company. Thes
 
 Ideally, you want to choose a task that's big enough that you'll learn something and that will be helpful to the project, but small enough that you can probably complete it in one day. Hard enough to stretch you, easy enough to leave you excited and wanting more.
 
-Our [Contribute Page](https://github.com/AcademySoftwareFoundation/OpenImageIO/contribute) is a list of curated "good first issues" that we think are suitable for somebody's very first code contribution to the project.
+Our [Contribute Page](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/contribute) is a list of curated "good first issues" that we think are suitable for somebody's very first code contribution to the project.
 
-A more extensive [Issues Page](https://github.com/AcademySoftwareFoundation/OpenImageIO/issues) lists all open issues, many of which would be considerable work even for experienced developers on the project. Feel free to choose anything you see, but beware that they are a mix of difficulties, all the way up to open research problems.
+A more extensive [Issues Page](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/issues) lists all open issues, many of which would be considerable work even for experienced developers on the project. Feel free to choose anything you see, but beware that they are a mix of difficulties, all the way up to open research problems.
 
-Let's suggest a couple that are *evergreen*, meaning that the issue describes a general task that needs to be done in many places, each of which can be a one-day task, so multiple people may select the same task (as long as they coordinate enough to know they are all choosing separate instances of the task that need to be performed).
-
-1. [Turning documentation examples into tests #3992](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/issues/3992)
-
-   We have a [detailed explanation](https://github.com/AcademySoftwareFoundation/OpenImageIO/wiki/Converting-documentation-examples-to-tests) on our Wiki.
-
-   Basically, the task is to take a code example from the documentation, and turn it into a testsuite entry, debugging/fixing if necessary (then changing the docs to just include the test by reference, so it's not duplicated). The point here is:
-     - Make sure most of the code in the docs is tested, and works for sure, and by being incorporated into the testsuite, can never become "stale" (for example, by the APIs changing but the examples in the docs docs don't change to match).
-     - Beef up the testsuite with more examples, better code coverage in the tests -- without having to write new tests from scratch, but merely take code already existing in the docs.
-
-1. [Add self-building abilities for more dependencies #4387](https://github.com/AcademySoftwareFoundation/OpenImageIO/issues/4387)
-
-   We recently modified OIIO's CMake-based build system to have capabilities to download and self-build certain dependencies if they are not found. It would be great to expand this to more of our dependencies. The PR #4387 lists several of these. Any one of them is a perfect 1-day project for somebody who knows CMake and has some patience for figuring out package build difficulties. There are several examples of packages we do this with, so you're not starting from scratch, and no actual knowledge of OIIO code internals is needed. You don't even need to know C++ (though it helps if you have build a few C++ projects from source using CMake).
-
-1. Something else that you pick
-
-   Does it have to be something we suggest above? No.
-
-   Does it have to be something we marked as "good first issue?"  No.
-
-   Can it be something that's not a currently filed issue at all? Yes!
-
-   Can it be something that *you* have a particular interest in, or your management has a selfish ulterior motive because it's related to how you or your company use OpenImageIO? YES YES YES! This would be the ideal case!
-
-<!--
-1. [Great Big iv Wish List #2058](https://github.com/AcademySoftwareFoundation/OpenImageIO/issues/2058)
-
-   There are a variety of small suggested improvements to `iv`, our sample image viewer, that would improve its capabilities or the user experience. Any one of them would make an ideal Dev Days project for somebody who already has experience with C++ Qt GUI applications.
--->
 
 
 ## Get set up ahead of time
@@ -74,7 +45,7 @@ We suggest going through the process of cloning, forking, building, and figuring
 
 ## AI policy
 
-Please see our [AI Coding Assistant Policy](https://github.com/AcademySoftwareFoundation/OpenImageIO/blob/main/docs/dev/AI_Policy.md).
+Please see our [AI Coding Assistant Policy](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/docs/dev/AI_Policy.md).
 
 We strongly discourage use of coding assistants to author Dev Days submissions, because the whole point of Dev Days is to challenge yourself and level up your skills. You're not really doing that if you get the answer from the magic programming oracle.
 
