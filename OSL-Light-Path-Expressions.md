@@ -12,7 +12,7 @@ Regular expressions
 
 The regular expressions we introduce here filter light contributions in the scene and direct them to selected AOV. If you have no previous experience with what a regular expression is, we recommend to have a look [here](http://en.wikipedia.org/wiki/Regular_expression). Our regular expressions for light paths are almost like that but with a few extensions due to the specific problem we are dealing with. But to get started, you don't have to worry too much about those extensions.
 
-![original](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/original.jpg)
+![original](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/original.jpg)
 
 Above you see a full render produced by the almost universal regexp:
 
@@ -112,7 +112,7 @@ And here comes the syntax trick. Our parser is smart enough to know that if you 
 
 And it would do the same (see image).
 
-![diffuse](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/diffuse.jpg)
+![diffuse](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/diffuse.jpg)
 
 You save typing time and the expression is more clear to an eventual reader. So you might be wondering: why have that previous complexity for defining patterns? Why not always use this last form? Well, if these simplified expressions are enough for your render, good for you, but you may find a different situation. for instance, let's say you want to capture all the diffuse bounces but you don't care about translucent contributions. In other words, you just want the matte reflection as if everything was made out of chalk. In that case you want to use this expression:
 
@@ -124,7 +124,7 @@ So as you see we use the simplified form for `C` and `L` but we open the complex
 
 For those of you not familiar with regular expressions, `"+"` means one or more repetitions. So that pattern will only show things that are reflected or refracted at least once. This would be the resulting image:
 
-![sdiffuse](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/sdiffuse.jpg)
+![sdiffuse](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/sdiffuse.jpg)
 
 Notice the sphere on the right side doesn't appear because that is classified as glossy (`G`). We can make it appear if we replace or `"S"` by `"[SG]"` so both are allowed. Again, if you just want the refractions for instance, you expand the expression to this:
 
@@ -132,7 +132,7 @@ Notice the sphere on the right side doesn't appear because that is classified as
 
 And suddenly the reflection of the lamp and others disappear ...
 
-![stdiffuse](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/stdiffuse.jpg)
+![stdiffuse](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/stdiffuse.jpg)
 
 ### Mapping regexps to AOV's
 
@@ -156,7 +156,7 @@ And in this case we are accumulating in diffuse only direct lighting and one bou
 
 There is no specific alpha output in the new OSL integrator, but you can easily produce one. And actually the default rules set it up for you, but let's see how it works. You had seen in the label listing that we have something called B (Background). This is a special source of "light", but don't get confused, it is not the fully shaded background (which is presented as L, a normal light). This is a special source that always give 1.0 values, so we can compute an image of the visibility of the background. and it will be independent of what it is actually showing up behind objects. Take a look at this picture:
 
-![aoriginal](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/aoriginal.jpg)
+![aoriginal](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/aoriginal.jpg)
 
 So let's say you want to get the visibility of the background. No need for color so we setup a FLOAT AOV and map this regular expression to it:
 
@@ -164,7 +164,7 @@ So let's say you want to get the visibility of the background. No need for color
 
 Note the expression, we are saying here that we want anything that goes transmitted in a straight direction (transparency) and touches the background. You could add standard refractions here by adding the S label ored with s. But this will be the most typical setup. This gives us this image:
 
-![avisibility](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/avisibility.jpg)
+![avisibility](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/avisibility.jpg)
 
 But the alpha channel we want is actually the negative of this one. You could do that in postproduction, but we provide a way to modify a rule so it outputs the negative by prepending the expression with the exclamation mark `"!"`. So if you try this expression:
 
@@ -172,7 +172,7 @@ But the alpha channel we want is actually the negative of this one. You could do
 
 The image you will get is this one:
 
-![aalpha](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/aalpha.jpg)
+![aalpha](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/aalpha.jpg)
 
 Good, you got your alpha channel as a separate AOV, but what if you want to put it in the actual alpha channel of an RGBA AOV? You can do that by appending your expression to the standard rgb expression for an AOV. Look at this example:
 
@@ -180,7 +180,7 @@ Good, you got your alpha channel as a separate AOV, but what if you want to put 
 
 We first write a "beauty" expression for the color component and then another one that will be mapped to the alpha channel and voila!
 
-![afinal](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/afinal.jpg)
+![afinal](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/afinal.jpg)
 
 You got it. Note that this dual regexp setup is only valid for RGBA AOV's.
 
@@ -220,7 +220,7 @@ Let's go a bit further. Now we want all the light in alice being reflected by ob
 
 And so on. But let's look at an example image. We have this good old cornell box:
 
-![cb_original](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/cb_original.jpg)
+![cb_original](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/cb_original.jpg)
 
 Where we are using the same shader for all the objects and changing the parameters when creating instances in the ass file. So the definition of the shader is pretty simple:
 
@@ -260,7 +260,7 @@ With light1 being the one in the left side and light2 on the right side. So now 
 
 And this is the image you get:
 
-![cb_allgreen](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/cb_allgreen.jpg)
+![cb_allgreen](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/cb_allgreen.jpg)
 
 But maybe you just want the light directly reflected by the green wall (no inter-object light), and say you just need the light2 for it (the one which lays to the right side). So you won't get as much energy as in the original. This would be the setup:
 
@@ -268,7 +268,7 @@ But maybe you just want the light directly reflected by the green wall (no inter
 
 And this would be the result:
 
-![cb_1green](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/cb_1green.jpg)
+![cb_1green](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/cb_1green.jpg)
 
 Or we could try to get all the light in diffuse surfaces being reflected by the red wall, but not that directly reflected by it (so the red wall won't show up). This is the setup for that, note the "[^'redwall']+" that forces at least one reflector which is not tagged as "redwall":
 
@@ -276,6 +276,6 @@ Or we could try to get all the light in diffuse surfaces being reflected by the 
 
 And this is what you get:
 
-![cb_red](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/doc/Figures/LightPathExpr/cb_red.jpg)
+![cb_red](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/blob/main/src/docs/Figures/LightPathExpr/cb_red.jpg)
 
 Assuming of course, that we have tagged the red wall shader with "redwall" just the same way we did with the green one.
